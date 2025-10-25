@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 1: Gestión de Proyectos de Arquitectura en la Nube</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f7f9;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            min-height: 650px;
+            display: flex;
+            flex-direction: column;
+        }
+        .slides-container {
+            flex-grow: 1;
+            padding-bottom: 60px; /* Espacio para los botones */
+        }
+        .slide {
+            padding: 25px 40px;
+            display: none; 
+            animation: fadeIn 0.5s ease-in-out;
+            height: 100%;
+            box-sizing: border-box;
+        }
+        #title-slide {
+            margin-top: 200px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #ff9900, #f56a00);
+            color: white;
+            border-radius: 8px;
+        }
+        #title-slide h1 {
+            font-size: 3em;
+            margin: 0;
+        }
+        #title-slide p {
+            font-size: 1.5em;
+            margin-top: 10px;
+            color: white;
+        }
+        .slide.active {
+            display: block; 
+        }
+        #title-slide.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide h2 {
+            font-size: 2em;
+            color: #ff9900;
+            border-bottom: 2px solid #ff9900;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .slide h3 {
+            font-size: 1.5em;
+            color: #333;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        p, li {
+            font-size: 1.1em;
+            color: #555;
+            text-align: justify;
+        }
+        ul {
+            padding-left: 20px;
+            list-style-type: disc;
+        }
+        .example {
+            background-color: #fff8e1;
+            border-left: 5px solid #ff9900;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+        .example h4 {
+            margin-top: 0;
+            color: #f56a00;
+            font-size: 1.2em;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #ff9900;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .navigation {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        .nav-btn {
+            padding: 10px 25px;
+            font-size: 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #ff9900;
+            color: white;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        .nav-btn:hover:not(:disabled) {
+            background-color: #f56a00;
+            transform: scale(1.05);
+        }
+        .nav-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        .slide-counter {
+            position: absolute;
+            bottom: 28px;
+            left: 30px;
+            font-size: 1em;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="slides-container">
+            
+            <section id="title-slide" class="slide">
+                <h1>Módulo de Proyectos</h1>
+                <p>Unidad 1: Fundamentos para Proyectos de Arquitectura en la Nube</p>
+                <p>Mg. Ivan Andres Zuñiga R.</p>
+            </section>
+
+            <section class="slide">
+                <h2>1. Introducción a los Proyectos en la Nube</h2>
+                <p>Un <strong>proyecto de arquitectura en la nube</strong> es un esfuerzo planificado para diseñar, implementar, migrar o mantener una infraestructura tecnológica utilizando los servicios de un proveedor de nube (como Amazon Web Services, Microsoft Azure o Google Cloud Platform). A diferencia de los proyectos de software tradicionales que se enfocan en el código de una aplicación, los proyectos de nube se centran en los "cimientos" sobre los que correrá esa aplicación: servidores virtuales, bases de datos gestionadas, redes, almacenamiento y seguridad.</p>
+                <p>La gestión de estos proyectos es fundamental porque un diseño de arquitectura deficiente puede llevar a costos descontrolados, brechas de seguridad, bajo rendimiento o sistemas que no pueden crecer (escalar) según la demanda del negocio.</p>
+            </section>
+            
+            <section class="slide">
+                <h2>Ejemplo: ¿Qué es un Proyecto de Nube?</h2>
+                <div class="example">
+                    <h4>Proyecto Hipotético: "Despliegue de un E-commerce Escalable"</h4>
+                    <p>Una empresa de retail quiere lanzar una nueva tienda online. En lugar de comprar servidores físicos (un proceso lento y costoso), decide construir su plataforma en la nube para poder manejar un número variable de visitantes, especialmente durante eventos de alta demanda como el Black Friday.</p>
+                    <p>El proyecto no consiste en programar la página web (eso es un proyecto de software), sino en <strong>diseñar y configurar la infraestructura en la nube</strong> que la soportará. Esto incluye decidir qué tipo de servidores virtuales usar, cómo configurar una base de datos que no se caiga con muchas consultas y cómo distribuir el tráfico de usuarios para que la web siempre sea rápida.</p>
+                </div>
+            </section>
+    
+            <section class="slide">
+                <h2>2. Tipos y Etapas de un Proyecto de Nube</h2>
+                <h3>Tipos Comunes de Proyectos de Nube</h3>
+                <ul>
+                    <li><strong>Migración (Lift and Shift):</strong> Consiste en mover una aplicación existente desde servidores locales (on-premise) a la nube con cambios mínimos. Es como mover una casa de un lugar a otro sin remodelarla.</li>
+                    <li><strong>Modernización (Cloud-Native):</strong> Implica rediseñar una aplicación desde cero para aprovechar al máximo los servicios específicos de la nube, como las funciones serverless o las bases de datos NoSQL. Es como demoler la casa vieja y construir una nueva y moderna en el nuevo terreno.</li>
+                    <li><strong>Infraestructura como Código (IaC):</strong> Se trata de definir y gestionar la infraestructura de nube a través de archivos de código (usando herramientas como Terraform o CloudFormation), en lugar de configurarla manualmente. Esto permite automatizar, replicar y versionar la arquitectura.</li>
+                    <li><strong>Big Data y Analytics:</strong> Proyectos enfocados en construir plataformas para procesar y analizar grandes volúmenes de datos utilizando servicios especializados de la nube.</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <h2>Ejemplo: ¿Qué Tipo de Proyecto es el E-commerce?</h2>
+                 <div class="example">
+                    <h4>Análisis del Proyecto "Despliegue de un E-commerce Escalable"</h4>
+                    <p>Dado que es una tienda online nueva, este proyecto es de tipo <strong>Modernización (Cloud-Native)</strong>. No se está migrando nada existente; se está diseñando una solución desde el principio para ser eficiente, escalable y resiliente en la nube.</p>
+                    <p>Además, el equipo decide que toda la configuración de los servicios se definirá en código. Por lo tanto, también es un proyecto de <strong>Infraestructura como Código (IaC)</strong>. Esto les permitirá recrear su infraestructura en minutos en otra región geográfica si fuera necesario, o volver a una versión anterior si una nueva configuración falla.</p>
+                </div>
+            </section>
+
+            <section class="slide">
+                <h2>3. Etapas de un Proyecto de Arquitectura en la Nube</h2>
+                <p>El ciclo de vida es similar al de otros proyectos de TI, pero con actividades específicas de la nube en cada fase.</p>
+                <ol>
+                    <li><strong>Inicio (Descubrimiento):</strong> Se identifican los objetivos de negocio. ¿Se busca reducir costos, mejorar la agilidad o aumentar la disponibilidad del servicio? Se realiza una evaluación inicial de las aplicaciones y cargas de trabajo involucradas.</li>
+                    <li><strong>Planificación (Diseño de la Arquitectura):</strong> Esta es la fase central. Se elige el proveedor de nube y los servicios específicos. Se diseña la arquitectura de red, las políticas de seguridad, el plan de migración (si aplica) y se realiza una estimación detallada de los costos mensuales.</li>
+                    <li><strong>Ejecución (Implementación):</strong> Se aprovisiona la infraestructura en la nube, ya sea manualmente a través de la consola web o, preferiblemente, de forma automatizada mediante scripts de IaC. Se instalan aplicaciones y se migran los datos.</li>
+                    <li><strong>Seguimiento y Control (Optimización):</strong> Una vez en producción, se monitorea constantemente el rendimiento, la seguridad y, sobre todo, los costos. Se buscan oportunidades de optimización, como apagar recursos no utilizados o cambiar a tipos de instancia más económicos.</li>
+                    <li><strong>Cierre:</strong> Se documenta la arquitectura final, se entregan los manuales de operación y se confirman que los objetivos de negocio iniciales se hayan cumplido.</li>
+                </ol>
+            </section>
+            
+            <section class="slide">
+                <h2>Ejemplo: Etapas del Proyecto E-commerce</h2>
+                <p>Aplicando el ciclo de vida al proyecto de la tienda online:</p>
+                <ul>
+                    <li><strong>Inicio:</strong> El objetivo de negocio es "lanzar una tienda online que soporte picos de 10,000 usuarios simultáneos sin caídas".</li>
+                    <li><strong>Planificación:</strong> El arquitecto de nube diseña una solución en AWS. Elige usar un balanceador de carga para distribuir el tráfico, un grupo de auto-escalado con servidores EC2 para la aplicación, y la base de datos gestionada RDS para los datos de productos y clientes.</li>
+                    <li><strong>Ejecución:</strong> Un ingeniero de nube escribe un script de Terraform (IaC) que crea y configura todos los servicios de AWS de forma automática.</li>
+                    <li><strong>Seguimiento y Control:</strong> Tras el lanzamiento, el equipo nota que los servidores EC2 están sobredimensionados. Ajustan el tipo de instancia a uno más pequeño y económico, reduciendo la factura mensual en un 30% sin impactar el rendimiento.</li>
+                    <li><strong>Cierre:</strong> Se entrega la documentación de la arquitectura y los scripts de Terraform al equipo de operaciones para su gestión a largo plazo.</li>
+                </ul>
+            </section>
+    
+            <section class="slide">
+                <h2>4. Formulación de un Plan de Proyecto de Nube</h2>
+                <p>El plan de un proyecto de nube debe ser extremadamente detallado en los aspectos técnicos y financieros, ya que las decisiones tomadas aquí tienen un impacto directo y medible en la factura mensual. Además de los elementos estándar (justificación, objetivos, cronograma), un plan de proyecto de nube debe incluir secciones específicas.</p>
+                <ul>
+                    <li><strong>Criterios de Selección de Proveedor:</strong> Justificación de por qué se eligió AWS, Azure o GCP (costos, servicios disponibles, conocimiento del equipo, etc.).</li>
+                    <li><strong>Diagrama de Arquitectura de Alto Nivel:</strong> Un diagrama visual que muestra los principales servicios de nube a utilizar y cómo se conectan entre sí.</li>
+                    <li><strong>Estrategia de Seguridad y Cumplimiento:</strong> Cómo se protegerán los datos, se gestionarán las identidades y accesos (IAM), y se cumplirá con normativas como GDPR o HIPAA si es necesario.</li>
+                    <li><strong>Plan de Estimación de Costos y Presupuesto:</strong> Un desglose detallado de los costos esperados para cada servicio.</li>
+                </ul>
+            </section>
+            
+            <section class="slide">
+                <h2>Ejemplo: Plan del Proyecto E-commerce</h2>
+                <div class="example">
+                    <h4>Sección: Diagrama de Arquitectura de Alto Nivel</h4>
+                    <p>El plan incluiría un diagrama simple. Por ejemplo, una caja representando el "Internet", conectada a un "Balanceador de Carga", que a su vez distribuye el tráfico a varias cajas que representan los "Servidores Web (EC2)". Estos servidores se conectan a una caja final que es la "Base de Datos (RDS)".</p>
+                    
+                    <h4>Sección: Estrategia de Seguridad</h4>
+                    <p>El plan especificaría: "El acceso a la base de datos RDS estará restringido por un grupo de seguridad que solo permitirá conexiones desde los servidores web EC2. Todos los datos en el almacenamiento S3 estarán cifrados en reposo. El acceso administrativo a la cuenta de AWS requerirá autenticación de múltiples factores (MFA)".</p>
+                </div>
+            </section>
+
+            <section class="slide">
+                <h2>5. Estimación de Costos en la Nube</h2>
+                <p>Esta es una de las áreas más complejas y cruciales de la gestión de proyectos de nube. A diferencia de la compra de servidores físicos (un gasto de capital único o CapEx), los servicios en la nube operan bajo un modelo de gastos operativos (OpEx) y generalmente se facturan según el consumo (Pay-As-You-Go).</p>
+                <h3>Conceptos Clave de Costos:</h3>
+                <ul>
+                    <li><strong>Pay-As-You-Go (Pago por Uso):</strong> Solo se paga por los recursos que se consumen y por el tiempo que están activos. Es como la factura de la electricidad.</li>
+                    <li><strong>Instancias Reservadas (RI):</strong> Se obtiene un descuento significativo (hasta 70%) a cambio de comprometerse a usar un recurso (como un servidor virtual) por un período de 1 o 3 años.</li>
+                    <li><strong>Ahorro por Cómputo (Savings Plans):</strong> Un modelo de precios más flexible que las RI, donde se compromete a un gasto por hora a cambio de descuentos.</li>
+                    <li><strong>Costos de Transferencia de Datos:</strong> Generalmente, no se cobra por los datos que entran a la nube (ingress), pero sí por los datos que salen (egress).</li>
+                </ul>
+            </section>
+
+            <section class="slide">
+                <h2>Ejemplo: Estimando el Costo del E-commerce</h2>
+                <p>El equipo no puede simplemente adivinar los costos. Deben usar herramientas como la <strong>Calculadora de Precios de AWS (AWS Pricing Calculator)</strong>.</p>
+                 <div class="example">
+                    <h4>Uso de la Calculadora de Precios</h4>
+                    <p>El equipo introduce los servicios que planearon usar:</p>
+                    <ol>
+                        <li><strong>Balanceador de Carga:</strong> 1, procesando un estimado de 500 GB de datos al mes.</li>
+                        <li><strong>Servidores EC2:</strong> 2 instancias del tipo "t3.medium" corriendo 24/7.</li>
+                        <li><strong>Base de Datos RDS:</strong> 1 instancia "db.t3.medium" con 100 GB de almacenamiento.</li>
+                        <li><strong>Transferencia de Datos de Salida:</strong> Un estimado de 1 TB al mes.</li>
+                    </ol>
+                    <p>La calculadora les proporcionaría una factura mensual estimada. Basado en este número, el equipo podría decidir reservar las instancias EC2 y RDS por un año para reducir el costo mensual en un 40%.</p>
+                </div>
+            </section>
+    
+            <section class="slide">
+                <h2>6. Formato de Presupuesto para la Nube</h2>
+                <p>Un presupuesto de nube es un documento vivo. Debe detallar los costos estimados por servicio y debe ser revisado mensualmente para compararlo con la factura real. Esto permite detectar rápidamente cualquier gasto inesperado.</p>
+                <h3>Plantilla de Presupuesto Mensual Estimado</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Servicio de Nube (Ej. AWS)</th>
+                            <th>Descripción</th>
+                            <th>Costo Mensual Estimado (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>EC2 (Elastic Compute Cloud)</td>
+                            <td>Servidores virtuales para la aplicación web.</td>
+                            <td>$85.00</td>
+                        </tr>
+                        <tr>
+                            <td>RDS (Relational Database Service)</td>
+                            <td>Base de datos gestionada para productos y usuarios.</td>
+                            <td>$45.00</td>
+                        </tr>
+                        <tr>
+                            <td>S3 (Simple Storage Service)</td>
+                            <td>Almacenamiento de imágenes de productos.</td>
+                            <td>$5.00</td>
+                        </tr>
+                        <tr>
+                            <td>ELB (Elastic Load Balancer)</td>
+                            <td>Distribución del tráfico de usuarios.</td>
+                            <td>$22.50</td>
+                        </tr>
+                        <tr>
+                            <td>Transferencia de Datos (Egress)</td>
+                            <td>Datos enviados desde la nube a los usuarios.</td>
+                            <td>$90.00</td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:right; font-weight:bold;">TOTAL ESTIMADO MENSUAL</td>
+                            <td style="font-weight:bold;">$247.50</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+            
+            <section class="slide">
+                <h2>7. VAN y TIR en Proyectos de Nube</h2>
+                <p>Los indicadores financieros como el VAN (Valor Actual Neto) y la TIR (Tasa Interna de Retorno) son extremadamente útiles para justificar un proyecto de migración a la nube ante la dirección de una empresa. El análisis se centra en comparar el costo total de propiedad (TCO) de mantener una infraestructura local versus la nueva infraestructura en la nube.</p>
+                <h3>Análisis Comparativo (TCO)</h3>
+                <ul>
+                    <li><strong>Costos On-Premise (Modelo CapEx):</strong> Incluyen la compra de servidores, licencias de software, costos de electricidad y refrigeración del centro de datos, y los salarios del personal de TI que mantiene el hardware.</li>
+                    <li><strong>Costos en la Nube (Modelo OpEx):</strong> Son principalmente las facturas mensuales del proveedor de nube. Aunque pueden parecer altos, eliminan casi todos los costos del modelo on-premise.</li>
+                </ul>
+                <p>Un proyecto de migración a la nube es financieramente viable si el VAN de los ahorros futuros (la diferencia entre el TCO on-premise y el TCO en la nube) es positivo.</p>
+            </section>
+
+             <section class="slide">
+                <h2>Ejemplo: Justificando la Migración a la Nube</h2>
+                 <div class="example">
+                    <h4>Análisis Financiero de una Migración</h4>
+                    <p>Una empresa gasta $150,000 en 5 años en su centro de datos local (servidores, luz, personal). Esto es su TCO on-premise.</p>
+                    <p>Un arquitecto de nube diseña una solución en Azure que costará $1,800 al mes. El TCO en la nube para 5 años sería de $108,000 ($1,800 * 60 meses).</p>
+                    <p><strong>El ahorro total a 5 años es de $42,000.</strong></p>
+                    <p>Para calcular el VAN, se traería este ahorro futuro a su valor presente. Si el VAN es positivo, significa que, financieramente, la migración es una decisión acertada porque el dinero que se ahorra vale más que el costo y el esfuerzo de migrar.</p>
+                </div>
+            </section>
+
+            <section class="slide">
+                <h2>Fin de la Unidad 1</h2>
+                <p>Con estos conceptos, ahora poseen las herramientas teóricas para abordar la planificación de un proyecto de arquitectura en la nube. Han visto que, aunque las fases del ciclo de vida son similares a otros proyectos, las consideraciones técnicas y, sobre todo, financieras, son únicas y requieren un análisis detallado.</p>
+                <p>El siguiente paso es utilizar este conocimiento para documentar el ciclo de vida de su propio proyecto teórico de nube.</p>
+            </section>
+
+        </div>
+
+        <div class="navigation">
+            <button id="prevBtn" class="nav-btn">Anterior</button>
+            <button id="nextBtn" class="nav-btn">Siguiente</button>
+        </div>
+        <div id="slideCounter" class="slide-counter"></div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slideCounter');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            slides[index].classList.add('active');
+            slideCounter.textContent = `${index + 1} / ${slides.length}`;
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === slides.length - 1;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        showSlide(0);
+    });
+</script>
+
+</body>
+</html>
